@@ -4,9 +4,13 @@ import { NextResponse } from "next/server"
  * Captura de leads das páginas do Acelerador de Vendas
  * (/acelerador e /acelerador-de-vendas/lojas-de-portas).
  *
- * Cria um card no Trello (quadro de leads da Young's Brasil) usando
- * variáveis de ambiente — nunca hardcode de segredo:
- *   TRELLO_API_KEY, TRELLO_TOKEN, TRELLO_LIST_ID
+ * Cria um card no Trello (quadro "Leads — Young's Brasil",
+ * https://trello.com/b/nvX0TVgv/leads-youngs-brasil, lista de entrada
+ * "Novos leads") usando variáveis de ambiente — nunca hardcode de segredo.
+ * Obrigatórias: TRELLO_API_KEY e TRELLO_TOKEN.
+ * Opcionais: TRELLO_LIST_ID (se definida, manda), TRELLO_BOARD_ID
+ * (padrão "nvX0TVgv") e TRELLO_LIST_NAME (padrão "Novos leads") — sem
+ * TRELLO_LIST_ID, a lista é resolvida pelo nome via API do Trello.
  * Opcionalmente posta o mesmo payload JSON em LEADS_WEBHOOK_URL
  * (preparado para o CRM próprio da Young's Brasil).
  *
@@ -36,6 +40,44 @@ const DESAFIOS_VALIDOS = new Set([
   "Lead demora para ser atendido",
   "Orçamento não fecha",
 ])
+
+
+const TRELLO_BOARD_ID_PADRAO = "nvX0TVgv" // Leads — Young's Brasil
+const TRELLO_LIST_NAME_PADRAO = "Novos leads"
+
+// Cache simples em memória do ID da lista resolvida pelo nome.
+let listIdCache: { chave: string; id: string } | null = null
+
+async function resolverListId(apiKey: string, token: string): Promise<string | null> {
+  const listIdEnv = process.env.TRELLO_LIST_ID
+  if (listIdEnv) return listIdEnv
+
+  const boardId = process.env.TRELLO_BOARD_ID || TRELLO_BOARD_ID_PADRAO
+  const listName = process.env.TRELLO_LIST_NAME || TRELLO_LIST_NAME_PADRAO
+  const chave = `${boardId}:${listName}`
+  if (listIdCache?.chave === chave) return listIdCache.id
+
+  const url = new URL(`https://api.trello.com/1/boards/${boardId}/lists`)
+  url.searchParams.set("key", apiKey)
+  url.searchParams.set("token", token)
+  url.searchParams.set("fields", "name")
+
+  const res = await fetch(url)
+  if (!res.ok) {
+    console.error("[leads-acelerador] Trello listas respondeu", res.status)
+    return null
+  }
+  const listas = (await res.json()) as Array<{ id?: string; name?: string }>
+  const lista = listas.find(
+    (l) => l.name?.trim().toLowerCase() === listName.trim().toLowerCase(),
+  )
+  if (!lista?.id) {
+    console.error(`[leads-acelerador] Lista "${listName}" não encontrada no quadro ${boardId}`)
+    return null
+  }
+  listIdCache = { chave, id: lista.id }
+  return lista.id
+}
 
 function texto(v: unknown, max = 200): string {
   return typeof v === "string" ? v.trim().slice(0, max) : ""
@@ -94,9 +136,8 @@ export async function POST(request: Request) {
   let trello: "created" | "not_configured" | "error" = "not_configured"
   const apiKey = process.env.TRELLO_API_KEY
   const token = process.env.TRELLO_TOKEN
-  const listId = process.env.TRELLO_LIST_ID
 
-  if (apiKey && token && listId) {
+  if (apiKey && token) {
     const desc = [
       `**Nome:** ${nome}`,
       `**Empresa:** ${empresa}`,
@@ -118,6 +159,11 @@ export async function POST(request: Request) {
       .join("\n")
 
     try {
+      const listId = await resolverListId(apiKey, token)
+      if (!listId) {
+        trello = "error"
+        console.error("[leads-acelerador] Não foi possível resolver a lista do Trello")
+      } else {
       const url = new URL("https://api.trello.com/1/cards")
       url.searchParams.set("key", apiKey)
       url.searchParams.set("token", token)
@@ -132,6 +178,7 @@ export async function POST(request: Request) {
       } else {
         trello = "error"
         console.error("[leads-acelerador] Trello respondeu", res.status)
+      }
       }
     } catch (err) {
       trello = "error"

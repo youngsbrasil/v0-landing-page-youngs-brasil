@@ -89,7 +89,7 @@ export default function MoveisPlanejadosPage() {
                   <a className="sec" href="#sistema">
                     Como funciona
                   </a>
-                  <a className="sec" href="/acelerador-de-vendas-apresentacao.pdf" download>
+                  <a className="sec" href="/acelerador-de-vendas-moveis-planejados-apresentacao.pdf" download>
                     Baixar apresentação em PDF
                   </a>
                 </div>
@@ -271,7 +271,7 @@ export default function MoveisPlanejadosPage() {
               </WhatsAppLink>
               <p style={{ marginTop: 20, marginBottom: 0, fontSize: 15 }}>
                 <a
-                  href="/acelerador-de-vendas-apresentacao.pdf"
+                  href="/acelerador-de-vendas-moveis-planejados-apresentacao.pdf"
                   download
                   style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 }}
                 >

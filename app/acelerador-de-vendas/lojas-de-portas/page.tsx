@@ -83,7 +83,7 @@ export default function LojasDePortasPage() {
                   até virar venda.
                 </p>
                 <div className="hero-ctas">
-                  <WhatsAppLink origem={ORIGEM} className="btn btn-dark">
+                  <WhatsAppLink origem={ORIGEM} cta="hero" className="btn btn-dark">
                     Ver o CRM funcionando <Arrow />
                   </WhatsAppLink>
                   <a className="sec" href="#sistema">
@@ -264,7 +264,7 @@ export default function LojasDePortasPage() {
                 Em uma conversa rápida mostramos o sistema funcionando com o fluxo de uma empresa do
                 seu segmento.
               </p>
-              <WhatsAppLink origem={ORIGEM} className="btn btn-dark">
+              <WhatsAppLink origem={ORIGEM} cta="cta-final" className="btn btn-dark">
                 Agendar pelo WhatsApp <Arrow />
               </WhatsAppLink>
               <p style={{ marginTop: 20, marginBottom: 0, fontSize: 15 }}>

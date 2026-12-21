@@ -36,7 +36,7 @@ export function AceleradorHeader({
               {item.label}
             </a>
           ))}
-          <WhatsAppLink origem={origem} className="btn btn-neon">
+          <WhatsAppLink origem={origem} cta="header" className="btn btn-neon">
             Agendar demonstração
           </WhatsAppLink>
         </nav>
@@ -59,7 +59,7 @@ export function AceleradorFooter() {
 
 export function WhatsAppFab({ origem }: { origem: string }) {
   return (
-    <WhatsAppLink origem={origem} className="fab">
+    <WhatsAppLink origem={origem} cta="fab-mobile" className="fab">
       Falar no WhatsApp <Arrow />
     </WhatsAppLink>
   )

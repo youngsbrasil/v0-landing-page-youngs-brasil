@@ -114,7 +114,7 @@ export default function AceleradorPage() {
               objetivo de alavancar as vendas de <b>pequenos e médios negócios</b>.
             </p>
             <div className="hero-ctas">
-              <WhatsAppLink origem={ORIGEM} className="btn btn-dark">
+              <WhatsAppLink origem={ORIGEM} cta="hero" className="btn btn-dark">
                 Ver o CRM funcionando <Arrow />
               </WhatsAppLink>
               <a className="sec" href="#solucoes">
@@ -227,7 +227,7 @@ export default function AceleradorPage() {
                 Em uma conversa rápida mostramos o lead entrando, a IA qualificando e o follow-up
                 acontecendo — no fluxo de um negócio como o seu.
               </p>
-              <WhatsAppLink origem={ORIGEM} className="btn btn-dark">
+              <WhatsAppLink origem={ORIGEM} cta="cta-final" className="btn btn-dark">
                 Agendar pelo WhatsApp <Arrow />
               </WhatsAppLink>
             </div>

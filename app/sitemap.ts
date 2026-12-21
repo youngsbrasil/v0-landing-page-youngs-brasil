@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${BASE}/acelerador-de-vendas/moveis-planejados`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     { url: `${BASE}/falandocomigo`, changeFrequency: "monthly", priority: 0.7 },
   ]
 }

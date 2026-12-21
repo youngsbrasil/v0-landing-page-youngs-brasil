@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     siteName: "Young's Brasil",
     locale: "pt_BR",
     type: "website",
-    images: [{ url: "/images/acelerador-hero.jpg", alt: "Acelerador de Vendas Young's Brasil para móveis planejados e marcenarias" }],
+    images: [{ url: "/images/acelerador-planejados-hero.jpg", alt: "Acelerador de Vendas Young's Brasil para móveis planejados e marcenarias" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Acelerador de Vendas para móveis planejados e marcenarias | Young's Brasil",
     description:
       "Tráfego pago, CRM com IA e gestão comercial em um único sistema para lojas de móveis planejados e marcenarias sob medida.",
-    images: ["/images/acelerador-hero.jpg"],
+    images: ["/images/acelerador-planejados-hero.jpg"],
   },
 }
 
@@ -96,9 +96,9 @@ export default function MoveisPlanejadosPage() {
               </div>
             </div>
             <div className="hero-img">
-              {/* Imagem do material aprovado, em public/images/acelerador-hero.jpg */}
+              {/* Foto do setor de móveis planejados, em /images/acelerador-planejados-hero.jpg */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/acelerador-hero.jpg" alt="Ambiente planejado com painéis de madeira" />
+              <img src="/images/acelerador-planejados-hero.jpg" alt="Cozinha planejada premium integrada a living, marcenaria em madeira e verde-escuro" />
               <span className="cap lbl">Cozinhas · Closets · Ambientes sob medida</span>
             </div>
           </div>

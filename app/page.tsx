@@ -380,7 +380,7 @@ export default function Page() {
           </motion.div>
           <footer className="flex justify-center border-t border-black/10 py-5">
             <Link
-              href="/acelerador-de-vendas-portas-pisos-ferragens"
+              href="/acelerador"
               className="text-xs text-black/50 transition-colors hover:text-black"
             >
               Acelerador de Vendas
